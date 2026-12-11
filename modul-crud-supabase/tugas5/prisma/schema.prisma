@@ -1,0 +1,18 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model StudentTask {
+  id          Int      @id @default(autoincrement())
+  title       String
+  course      String
+  deadline    DateTime
+  isCompleted Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
